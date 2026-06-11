@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPECIMEN — A Field Guide to Blood-Test Startups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0c;--bg:#fafaf8;--mut:#8a8a84;--line:#0c0c0c;--red:#e3032e;--sans:'Inter Tight',sans-serif;--mono:'IBM Plex Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px 80px}
+
+.topline{display:flex;justify-content:space-between;padding:18px 0;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid var(--line)}
+.hero{padding:56px 0 40px;border-bottom:2px solid var(--line);display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:900px){.hero{grid-template-columns:1.6fr 1fr;align-items:end}}
+.hero h1{font-size:clamp(52px,11vw,138px);font-weight:900;line-height:.88;letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .intro{font-size:16px;line-height:1.65;color:#3c3c38;max-width:420px}
+.hero .intro b{color:var(--ink)}
+.hero .intro .idx{font-family:var(--mono);font-size:11px;color:var(--mut);display:block;margin-bottom:12px;text-transform:uppercase;letter-spacing:.1em}
+
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:0;border-bottom:2px solid var(--line)}
+.controls .lbl{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:14px 18px 14px 0;color:var(--mut)}
+.sortbtn{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;background:none;border:none;border-left:2px solid var(--line);padding:14px 18px;cursor:pointer;color:var(--ink)}
+.sortbtn:hover{background:#edede8}
+.sortbtn.on{background:var(--ink);color:var(--bg)}
+
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-left:2px solid var(--line)}
+@media(min-width:760px){.bento{grid-template-columns:repeat(4,1fr)}}
+.tile{border-right:2px solid var(--line);border-bottom:2px solid var(--line);padding:24px;position:relative;display:flex;flex-direction:column;min-height:230px;background:var(--bg);transition:background .15s}
+.tile:hover{background:#f1f1ec}
+.tile.s4{grid-column:span 2}
+@media(min-width:760px){.tile.s4{grid-column:span 2;grid-row:span 2}}
+.tile .no{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.tile h2{font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase;margin:10px 0 6px;font-size:26px}
+.tile.s4 h2{font-size:clamp(34px,4.5vw,56px)}
+.tile .geo{font-family:var(--mono);font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tile .desc{font-size:13px;line-height:1.55;color:#4a4a44;margin-top:12px;display:none}
+.tile.s4 .desc{display:block;max-width:420px}
+.bignum{margin-top:auto;padding-top:18px}
+.bignum .v{font-weight:900;letter-spacing:-.03em;font-size:34px;line-height:1}
+.tile.s4 .bignum .v{font-size:clamp(44px,5vw,72px)}
+.bignum .k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin-top:6px}
+.minirow{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.minirow div .v2{font-weight:700;font-size:15px}
+.minirow div .k2{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.tile a.go{position:absolute;top:20px;right:20px;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}
+.tile a.go:hover{background:var(--ink);color:var(--bg)}
+.dotbadge{position:absolute;bottom:20px;right:20px;width:12px;height:12px;border-radius:50%;background:var(--tc,var(--red))}
+
+.statstrip{display:grid;grid-template-columns:repeat(2,1fr);border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+@media(min-width:760px){.statstrip{grid-template-columns:repeat(4,1fr)}}
+.stat{border-right:2px solid var(--line);border-top:2px solid var(--line);padding:22px 24px;background:var(--ink);color:var(--bg)}
+.stat .v{font-weight:900;font-size:clamp(26px,3.4vw,42px);letter-spacing:-.03em}
+.stat .k{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9a9a94;margin-top:6px}
+
+.tl-head{display:flex;justify-content:space-between;align-items:baseline;padding:46px 0 18px}
+.tl-head h3{font-size:clamp(24px,4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+.tl-head span{font-family:var(--mono);font-size:11px;color:var(--mut);text-transform:uppercase}
+.timeline{border-top:2px solid var(--line);position:relative;padding:0 0 10px}
+.tl-row{display:grid;grid-template-columns:120px 1fr;gap:0;border-bottom:1px solid #d8d8d2;align-items:center}
+.tl-row .yr{font-family:var(--mono);font-size:11px;padding:16px 0;color:var(--mut);border-right:2px solid var(--line);align-self:stretch;display:flex;align-items:center}
+.tl-track{position:relative;height:56px}
+.tl-evt{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tl-evt .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--tc)}
+.tl-evt .tx{font-size:12px;font-weight:700}
+.tl-evt .tx small{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--mut);margin-left:6px}
+footer{padding-top:46px;font-family:var(--mono);font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><span>Specimen — Field Guide №5</span><span>Blood Diagnostics · 2026</span></div>
+
+  <header class="hero">
+    <h1>Speci<em>men</em><br>Index.</h1>
+    <div class="intro">
+      <span class="idx">About this index</span>
+      A typographic field guide to the companies betting that <b>your blood is the next big dataset</b>. Tile area is proportional to valuation — the giants take up the room they paid for. Re-sort the grid below.
+    </div>
+  </header>
+
+  <div class="controls">
+    <span class="lbl">Sort by</span>
+    <button class="sortbtn on" data-k="val">Valuation</button>
+    <button class="sortbtn" data-k="funding">Funding</button>
+    <button class="sortbtn" data-k="users">Users</button>
+    <button class="sortbtn" data-k="founded">Oldest</button>
+  </div>
+
+  <div class="bento" id="bento"></div>
+  <div class="statstrip" id="strip"></div>
+
+  <div class="tl-head"><h3>Capital Timeline</h3><span>Last disclosed rounds</span></div>
+  <div class="timeline" id="timeline"></div>
+
+  <footer><span>Set in Inter Tight &amp; IBM Plex Mono</span><span>Public data · Not advice</span></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const byVal=[...DATA].sort((a,b)=>(b.val||0)-(a.val||0));
+function render(key){
+  const sorted=[...DATA].sort((a,b)=>key==='founded'?a.founded-b.founded:(b[key]||0)-(a[key]||0));
+  const bigIds=byVal.slice(0,2).map(s=>s.id);
+  document.getElementById('bento').innerHTML=sorted.map((s,i)=>{
+    const big=bigIds.includes(s.id);
+    return `<div class="tile ${big?'s4':''}" style="--tc:${s.color||'#e3032e'}">
+      <span class="no">№ ${String(i+1).padStart(2,'0')} / ${s.id.toUpperCase()}</span>
+      <h2>${s.name}</h2>
+      <span class="geo">${s.hq||'Undisclosed'} — est. ${s.founded}</span>
+      <p class="desc">${s.desc}</p>
+      <div class="bignum"><div class="v">${F.money(s.val)}</div><div class="k">Valuation</div>
+        <div class="minirow">
+          <div><div class="v2">${F.money(s.funding)}</div><div class="k2">Raised</div></div>
+          <div><div class="v2">${F.num(s.users)}</div><div class="k2">Users</div></div>
+          <div><div class="v2">${F.num(s.emp)}</div><div class="k2">Team</div></div>
+        </div></div>
+      <a class="go" href="${s.web}" target="_blank" rel="noopener">↗</a>
+      <span class="dotbadge"></span>
+    </div>`;
+  }).join('');
+}
+render('val');
+document.querySelectorAll('.sortbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sortbtn').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');render(b.dataset.k);
+}));
+
+const stats=[[DATA.length,'Specimens'],[F.money(DATA.reduce((a,s)=>a+(s.funding||0),0)),'Total Raised'],
+  [F.num(DATA.reduce((a,s)=>a+(s.users||0),0)),'Users Reached'],[F.money(DATA.reduce((a,s)=>a+(s.val||0),0)),'Combined Value']];
+document.getElementById('strip').innerHTML=stats.map(s=>`<div class="stat"><div class="v">${s[0]}</div><div class="k">${s[1]}</div></div>`).join('');
+
+const evts=DATA.filter(s=>s.round&&s.round.date).map(s=>({s,d:s.round.date})).sort((a,b)=>a.d.localeCompare(b.d));
+const maxAmt=Math.max(...evts.map(e=>e.s.round.amount));
+document.getElementById('timeline').innerHTML=evts.map(e=>{
+  const left=8+(e.s.round.amount/maxAmt)*55;
+  return `<div class="tl-row"><span class="yr">${e.d}</span>
+    <div class="tl-track"><div class="tl-evt" style="left:${left}%;--tc:${e.s.color||'#e3032e'}">
+      <span class="dot"></span><span class="tx">${e.s.name} — ${F.money(e.s.round.amount)}<small>${e.s.round.type}</small></span>
+    </div></div></div>`;
+}).join('');
+</script>
+</body>
+</html>

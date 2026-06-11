@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PULSE — Living Index of Blood Diagnostics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--txt:#eef2ff;--dim:#8b93b8;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Outfit,sans-serif;color:var(--txt);min-height:100vh;background:#070812;overflow-x:hidden}
+.aurora{position:fixed;inset:-20%;z-index:0;filter:blur(90px);opacity:.55}
+.aurora i{position:absolute;border-radius:50%}
+.aurora i:nth-child(1){width:55vw;height:55vw;background:#e11d48;top:-10%;left:-10%;animation:fl 19s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:45vw;height:45vw;background:#4f46e5;bottom:-15%;right:-5%;animation:fl 23s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:35vw;height:35vw;background:#0ea5a4;top:30%;left:45%;animation:fl 27s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(8vw,6vh) scale(1.15)}}
+.wrap{position:relative;z-index:1;max-width:1220px;margin:0 auto;padding:40px 24px 90px}
+
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.02em}
+.logo .o{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8aa0,#e11d48);box-shadow:0 0 18px #e11d48aa;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+nav .tag{font-family:'JetBrains Mono';font-size:11px;color:var(--dim);letter-spacing:.15em}
+
+.hero{text-align:center;margin-bottom:64px}
+.hero .pill{display:inline-block;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(12px);border-radius:99px;padding:7px 18px;font-size:12px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6.5vw,76px);font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.hero h1 .grad{background:linear-gradient(90deg,#ff8aa0,#e11d48 40%,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);font-size:17px;max-width:560px;margin:18px auto 0;font-weight:300;line-height:1.7}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:70px}
+.kpi{border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(16px);border-radius:22px;padding:22px 24px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#fff6,transparent)}
+.kpi .v{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.kpi .k{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+
+.sect{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+.sect h2{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.sect span{font-family:'JetBrains Mono';font-size:11px;color:var(--dim)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:22px}
+.gc{border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(20px);border-radius:26px;padding:26px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.gc:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3)}
+.gc .glow{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(70px);opacity:.25;top:-60px;right:-60px;pointer-events:none}
+.gc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.gc-id{display:flex;gap:13px;align-items:center;min-width:0}
+.avatar{width:46px;height:46px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.avatar img{width:28px;height:28px;object-fit:contain;border-radius:6px}
+.gc-id h3{font-size:19px;font-weight:600}
+.gc-id .sub{font-size:12px;color:var(--dim);margin-top:2px}
+.ring{position:relative;width:74px;height:74px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring .bgc{stroke:rgba(255,255,255,.09);fill:none;stroke-width:6}
+.ring .fgc{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.ring .num small{font-size:8px;color:var(--dim);letter-spacing:.1em;font-weight:400}
+.gc p.desc{color:#b8bfdc;font-size:13.5px;font-weight:300;line-height:1.65;margin-bottom:18px;min-height:66px}
+.spark{margin-bottom:16px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.18);padding:10px 12px 6px}
+.spark .lbl{font-size:10px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.m{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 8px;text-align:center}
+.m .mv{font-weight:800;font-size:15px}
+.m .mk{font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.gc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.tagchip{font-size:11px;color:var(--dim);border:1px solid var(--edge);border-radius:99px;padding:4px 12px}
+.visit{color:var(--txt);text-decoration:none;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;opacity:.85}
+.visit:hover{opacity:1}
+footer{margin-top:80px;text-align:center;color:#4a5170;font-size:12px;letter-spacing:.1em}
+.note{text-align:center;color:var(--dim);font-size:12px;margin-top:34px}
+.note b{color:#ff8aa0;font-weight:600}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <nav>
+    <div class="logo"><span class="o"></span>PULSE</div>
+    <span class="tag">LIVING INDEX · v5.0</span>
+  </nav>
+
+  <div class="hero">
+    <span class="pill">⬤ Tracking 6 companies in real time</span>
+    <h1>The bloodstream,<br><span class="grad">quantified.</span></h1>
+    <p>A living index of the startups turning blood into data. Each company carries a Pulse Score — a single vital sign distilled from funding, reach, and momentum.</p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="sect"><h2>The Index</h2><span>SORTED BY PULSE SCORE</span></div>
+  <div class="cards" id="cards"></div>
+  <p class="note"><b>Pulse Score</b> = weighted blend of valuation, capital raised, user reach and team size, scaled 0–100 against the sector leader.</p>
+  <footer>PULSE · DATA FROM PUBLIC SOURCES · NOT MEDICAL OR FINANCIAL ADVICE</footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const MAX={val:Math.max(...DATA.map(s=>s.val||0)),f:Math.max(...DATA.map(s=>s.funding||0)),
+           u:Math.max(...DATA.map(s=>s.users||0)),e:Math.max(...DATA.map(s=>s.emp||0))};
+const score=s=>Math.round(100*(.4*(s.val||0)/MAX.val+.25*(s.funding||0)/MAX.f+.25*(s.users||0)/MAX.u+.1*(s.emp||0)/MAX.e));
+
+const kp=[['$'+((DATA.reduce((a,s)=>a+(s.funding||0),0))/1e9).toFixed(2)+'B','Capital Raised'],
+  [F.num(DATA.reduce((a,s)=>a+(s.users||0),0)),'People Tested'],
+  [F.money(Math.max(...DATA.map(s=>s.val||0))),'Top Valuation'],
+  [Math.max(...DATA.map(score)),'Highest Pulse']];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="k">${k[1]}</div></div>`).join('');
+
+function sparkline(hist,color){
+  const pts=hist.map(h=>h[1]).filter(v=>v!=null);
+  if(pts.length<2)return `<div style="color:var(--dim);font-size:11px;padding:8px 0">flat-lining — no public valuation history</div>`;
+  const vals=hist.filter(h=>h[1]!=null);
+  const min=Math.min(...pts),max=Math.max(...pts),W=290,H=44;
+  const xy=vals.map((h,i)=>[i/(vals.length-1)*W, H-4-((h[1]-min)/((max-min)||1))*(H-10)]);
+  const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  return `<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <path d="${d} L${W},${H} L0,${H} Z" fill="${color}22"/>
+    <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="${xy[xy.length-1][0]}" cy="${xy[xy.length-1][1]}" r="3.5" fill="${color}"/></svg>`;
+}
+const R=31,C=2*Math.PI*R;
+document.getElementById('cards').innerHTML=[...DATA].sort((a,b)=>score(b)-score(a)).map(s=>{
+  const sc=score(s),c=s.color||'#e11d48';
+  return `<div class="gc">
+    <div class="glow" style="background:${c}"></div>
+    <div class="gc-top">
+      <div class="gc-id">
+        <div class="avatar">${s.logo?`<img src="${s.logo}" onerror="this.replaceWith('${s.name[0]}')">`:s.name[0]}</div>
+        <div><h3>${s.name}</h3><div class="sub">${s.hq||'—'} · est. ${s.founded}</div></div>
+      </div>
+      <div class="ring">
+        <svg width="74" height="74"><circle class="bgc" cx="37" cy="37" r="${R}"/>
+        <circle class="fgc" cx="37" cy="37" r="${R}" stroke="${c}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/100)}"/></svg>
+        <div class="num">${sc}<small>PULSE</small></div>
+      </div>
+    </div>
+    <p class="desc">${s.desc}</p>
+    <div class="spark"><div class="lbl">Valuation trace</div>${sparkline(s.hist,c)}</div>
+    <div class="mrow">
+      <div class="m"><div class="mv">${F.money(s.val)}</div><div class="mk">Value</div></div>
+      <div class="m"><div class="mv">${F.money(s.funding)}</div><div class="mk">Raised</div></div>
+      <div class="m"><div class="mv">${F.num(s.users)}</div><div class="mk">Users</div></div>
+      <div class="m"><div class="mv">${F.num(s.emp)}</div><div class="mk">Team</div></div>
+    </div>
+    <div class="gc-foot">
+      <span class="tagchip">${s.features[0]||'Diagnostics'}</span>
+      <a class="visit" href="${s.web}" target="_blank" rel="noopener">Visit →</a>
+    </div>
+  </div>`;
+}).join('');
+</script>
+</body>
+</html>

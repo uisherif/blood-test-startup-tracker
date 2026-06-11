@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redesign Gallery — Blood Test Startup Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0e14;color:#edf0f7;font-family:Outfit,sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:60px 24px 90px}
+.kicker{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.2em;color:#e23b53;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:14px 0 16px}
+.sub{color:#8c93ab;font-size:17px;font-weight:300;max-width:640px;line-height:1.7;margin-bottom:54px}
+.gallery{display:grid;gap:18px}
+a.item{display:grid;grid-template-columns:64px 1fr auto;gap:22px;align-items:center;text-decoration:none;color:inherit;
+  border:1px solid #232636;border-radius:18px;padding:24px 26px;background:#13151f;transition:transform .15s,border-color .15s}
+a.item:hover{transform:translateX(6px);border-color:var(--c)}
+.num{font-family:'JetBrains Mono';font-size:26px;font-weight:600;color:var(--c)}
+.item h2{font-size:23px;font-weight:800;letter-spacing:-.01em;margin-bottom:5px}
+.item h2 span{font-weight:300;color:#8c93ab;font-size:16px;margin-left:10px}
+.item p{color:#8c93ab;font-size:14px;font-weight:300;line-height:1.6}
+.item .tag{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.arrow{font-size:22px;color:var(--c)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+footer{margin-top:60px;font-family:'JetBrains Mono';font-size:11px;color:#454b61;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Redesign Gallery · 5 Concepts</p>
+  <h1>Blood Test Startup Tracker,<br>five ways.</h1>
+  <p class="sub">The same six companies and the same data — reimagined as five completely different products. Each page is self-contained: open one and explore. They all read from a single shared dataset.</p>
+
+  <div class="gallery">
+    <a class="item" href="01-hemogram.html" style="--c:#ff2d4a">
+      <span class="num">01</span>
+      <div><h2>Hemogram<span>clinical lab terminal</span></h2>
+        <p>Dark diagnostics console. Startups are read like blood panels — every metric is an analyte with a reference-range bar and HIGH / NORMAL / LOW flags, under a live ECG trace.</p></div>
+      <div class="right"><span class="tag">Lab Noir</span><span class="arrow">→</span></div>
+    </a>
+    <a class="item" href="02-broadsheet.html" style="--c:#c9a36a">
+      <span class="num">02</span>
+      <div><h2>The Vein Street Journal<span>editorial broadsheet</span></h2>
+        <p>A financial newspaper front page: serif columns, drop caps, a stock ticker of valuations, a leaderboard sidebar, and each startup filed as a company report.</p></div>
+      <div class="right"><span class="tag">Print</span><span class="arrow">→</span></div>
+    </a>
+    <a class="item" href="03-brutalist.html" style="--c:#ffd23b">
+      <span class="num">03</span>
+      <div><h2>Blood Money<span>neo-brutalist trading cards</span></h2>
+        <p>The sector as a collectible card deck — stat bars, rarity tiers, mana-cost valuations. Pick any two cards to launch VERSUS mode and watch them battle metric by metric.</p></div>
+      <div class="right"><span class="tag">Playable</span><span class="arrow">→</span></div>
+    </a>
+    <a class="item" href="04-pulse.html" style="--c:#f0719a">
+      <span class="num">04</span>
+      <div><h2>Pulse<span>aurora glassmorphism</span></h2>
+        <p>A living index under drifting aurora light. Each company gets a computed Pulse Score ring (0–100) plus a valuation sparkline drawn from real historical data.</p></div>
+      <div class="right"><span class="tag">Scored</span><span class="arrow">→</span></div>
+    </a>
+    <a class="item" href="05-specimen.html" style="--c:#7de0a6">
+      <span class="num">05</span>
+      <div><h2>Specimen<span>Swiss bento grid</span></h2>
+        <p>Stark typographic bento dashboard. The two most valuable companies physically occupy bigger tiles; live sort controls re-deal the grid, and a capital timeline closes the page.</p></div>
+      <div class="right"><span class="tag">Sortable</span><span class="arrow">→</span></div>
+    </a>
+  </div>
+
+  <footer>STATIC · NO BUILD STEP · SHARED data.js · OPEN ANY FILE DIRECTLY IN A BROWSER</footer>
+</div>
+</body>
+</html>

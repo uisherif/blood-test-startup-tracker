@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOOD MONEY — Startup Trading Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe14d;--ink:#111;--card:#fffdf5;--red:#ff3b3b;--blue:#3b6cff;--green:#22cc88;--pink:#ff5ca8;--purple:#9b5cff;--orange:#ff8a3b;--disp:'Archivo Black',sans-serif;--body:'Space Grotesk',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);min-height:100vh;
+  background-image:radial-gradient(#00000018 1.5px,transparent 1.5px);background-size:22px 22px}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 22px 90px}
+
+header{background:var(--ink);color:#fff;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:28px;margin-bottom:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#111 60%,#1d1d1d 60%)}
+h1{font-family:var(--disp);font-size:clamp(34px,7vw,72px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+h1 .drip{color:var(--red);position:relative;display:inline-block}
+header p{margin-top:12px;font-size:15px;max-width:620px;font-weight:500;color:#ddd}
+.badge{position:absolute;top:18px;right:-44px;background:var(--red);color:#fff;font-family:var(--disp);font-size:13px;padding:8px 56px;transform:rotate(35deg);border:3px solid var(--ink);text-transform:uppercase}
+
+.marquee{border:4px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);overflow:hidden;margin-bottom:30px;white-space:nowrap}
+.marquee-inner{display:inline-block;padding:10px 0;font-family:var(--disp);font-size:14px;text-transform:uppercase;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee b{color:var(--red);margin:0 10px}
+
+.howto{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.howto .chip{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:8px 14px;font-weight:700;font-size:14px}
+.howto .chip.hot{background:var(--red);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:30px}
+.card{background:var(--card);border:4px solid var(--ink);box-shadow:9px 9px 0 var(--ink);position:relative;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
+.card.picked{outline:6px solid var(--red);outline-offset:-2px;transform:translate(-3px,-3px)}
+.card.picked::after{content:"PICKED FOR BATTLE";position:absolute;top:-16px;right:14px;background:var(--red);color:#fff;border:3px solid var(--ink);font-family:var(--disp);font-size:10px;padding:4px 10px}
+.c-head{border-bottom:4px solid var(--ink);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cc)}
+.c-head h2{font-family:var(--disp);font-size:21px;text-transform:uppercase;color:#fff;text-shadow:2px 2px 0 var(--ink);line-height:1.05}
+.cost{min-width:54px;height:54px;border:4px solid var(--ink);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);box-shadow:3px 3px 0 var(--ink)}
+.cost .n{font-size:15px}.cost .l{font-size:7px;letter-spacing:.05em}
+.c-type{display:flex;justify-content:space-between;padding:8px 18px;border-bottom:4px solid var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:#fff}
+.c-desc{padding:14px 18px;font-size:13.5px;font-weight:500;border-bottom:4px solid var(--ink);min-height:84px;background:#fff}
+.stats{padding:14px 18px;background:#f4f1e6;border-bottom:4px solid var(--ink)}
+.stat{display:grid;grid-template-columns:84px 1fr 64px;gap:10px;align-items:center;margin-bottom:9px;font-size:12px}
+.stat:last-child{margin-bottom:0}
+.stat .sl{font-weight:700;text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+.bar{height:16px;border:3px solid var(--ink);background:#fff;position:relative}
+.bar i{position:absolute;inset:0;right:auto;background:var(--cc)}
+.stat .sv{font-family:var(--disp);font-size:13px;text-align:right}
+.c-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-size:11px;font-weight:700;text-transform:uppercase}
+.c-foot a{color:var(--ink);background:var(--bg);border:3px solid var(--ink);padding:4px 10px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);display:inline-block}
+.c-foot a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.rarity{font-family:var(--disp);font-size:11px}
+
+#arena{position:fixed;inset:0;background:#111111ee;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#arena.on{display:flex}
+.fight{background:var(--bg);border:5px solid var(--ink);box-shadow:14px 14px 0 #000;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:28px;position:relative}
+.fight h3{font-family:var(--disp);text-transform:uppercase;font-size:clamp(22px,4vw,40px);text-align:center;margin-bottom:4px}
+.fight .sub{text-align:center;font-weight:700;margin-bottom:20px;font-size:13px;text-transform:uppercase}
+.vs-grid{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center}
+.vs-name{font-family:var(--disp);font-size:17px;text-transform:uppercase;text-align:center;background:#fff;border:4px solid var(--ink);padding:10px 6px;box-shadow:5px 5px 0 var(--ink)}
+.vs-mid{font-family:var(--disp);font-size:26px;text-align:center;color:var(--red);text-shadow:2px 2px 0 var(--ink);-webkit-text-stroke:1px var(--ink)}
+.vs-row{display:contents}
+.vs-val{background:#fff;border:3px solid var(--ink);padding:10px;text-align:center;font-family:var(--disp);font-size:18px;margin-top:10px}
+.vs-val.win{background:var(--green)}
+.vs-cat{margin-top:10px;text-align:center;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;align-self:center}
+.verdict{margin-top:22px;background:var(--ink);color:#fff;padding:14px;text-align:center;font-family:var(--disp);text-transform:uppercase;font-size:16px}
+.verdict span{color:var(--bg)}
+.close-x{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border:3px solid var(--ink);font-family:var(--disp);font-size:14px;width:38px;height:38px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+footer{margin-top:50px;text-align:center;font-weight:700;font-size:12px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Collect all 6</div>
+    <h1>Blood <span class="drip">Money</span><br>Trading Cards</h1>
+    <p>The consumer blood-testing startup scene, dealt as a card deck. Every company gets stats, a rarity tier, and a mana cost (their valuation). Click any two cards to send them into the arena. 🩸</p>
+  </header>
+
+  <div class="marquee"><div class="marquee-inner" id="mq"></div></div>
+
+  <div class="howto">
+    <span class="chip hot">★ NEW: VERSUS MODE</span>
+    <span class="chip">1. Click a card</span>
+    <span class="chip">2. Click another</span>
+    <span class="chip">3. FIGHT!</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <footer>No startups were harmed in the making of this deck · Stats from public data · Not financial advice</footer>
+</div>
+
+<div id="arena"><div class="fight">
+  <button class="close-x" onclick="closeArena()">✕</button>
+  <h3 id="f-title">⚔ VERSUS ⚔</h3>
+  <p class="sub">Winner takes the cap table</p>
+  <div class="vs-grid" id="f-grid"></div>
+  <div class="verdict" id="f-verdict"></div>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+const COLORS=['var(--red)','var(--blue)','var(--green)','var(--purple)','var(--orange)','var(--pink)'];
+const MAX={val:8e9,funding:2e9,users:6e7,emp:600};
+const rarity=s=>(s.val||0)>=5e9?'★★★ MYTHIC':(s.val||0)>=1e9?'★★ UNICORN':(s.val==null?'? UNREVEALED':'★ RARE');
+const pct=(v,m)=>v?Math.max(4,Math.min(100,v/m*100)):0;
+
+let picked=[];
+const grid=document.getElementById('grid');
+grid.innerHTML=DATA.map((s,i)=>`
+  <div class="card" style="--cc:${COLORS[i%6]}" data-i="${i}" onclick="pick(${i},this)">
+    <div class="c-head"><h2>${s.name}</h2>
+      <div class="cost"><span class="n">${F.money(s.val).replace('$','')}</span><span class="l">VALUE</span></div></div>
+    <div class="c-type"><span>🧬 Type: Diagnostics</span><span>EST. ${s.founded}</span></div>
+    <div class="c-desc">${s.desc}</div>
+    <div class="stats">
+      <div class="stat"><span class="sl">💰 Raised</span><div class="bar"><i style="width:${pct(s.funding,MAX.funding)}%"></i></div><span class="sv">${F.money(s.funding)}</span></div>
+      <div class="stat"><span class="sl">🧑 Users</span><div class="bar"><i style="width:${pct(s.users,MAX.users)}%"></i></div><span class="sv">${F.num(s.users)}</span></div>
+      <div class="stat"><span class="sl">👷 Crew</span><div class="bar"><i style="width:${pct(s.emp,MAX.emp)}%"></i></div><span class="sv">${F.num(s.emp)}</span></div>
+    </div>
+    <div class="c-foot"><span class="rarity">${rarity(s)}</span>
+      <a href="${s.web}" target="_blank" rel="noopener" onclick="event.stopPropagation()">VISIT ↗</a></div>
+  </div>`).join('');
+
+document.getElementById('mq').innerHTML=Array(2).fill(
+  DATA.map(s=>`${s.name} <b>${F.money(s.val)}</b>`).join(' · ')+' · ').join('');
+
+function pick(i,el){
+  if(picked.includes(i)){picked=picked.filter(x=>x!==i);el.classList.remove('picked');return}
+  picked.push(i);el.classList.add('picked');
+  if(picked.length===2){fight(picked[0],picked[1])}
+}
+function closeArena(){
+  document.getElementById('arena').classList.remove('on');
+  picked=[];document.querySelectorAll('.card.picked').forEach(c=>c.classList.remove('picked'));
+}
+function fight(ai,bi){
+  const a=DATA[ai],b=DATA[bi];
+  const cats=[['Valuation','val',F.money],['Funding','funding',F.money],['Users','users',F.num],['Headcount','emp',F.num],['Veteran Years',null,v=>v+' yrs']];
+  let aw=0,bw=0,rows='';
+  rows+=`<div class="vs-name">${a.name}</div><div class="vs-mid">VS</div><div class="vs-name">${b.name}</div>`;
+  cats.forEach(([label,key,fmt])=>{
+    const av=key?a[key]:(2026-a.founded), bv=key?b[key]:(2026-b.founded);
+    const aWin=(av||0)>(bv||0), bWin=(bv||0)>(av||0);
+    if(aWin)aw++;if(bWin)bw++;
+    rows+=`<div class="vs-val ${aWin?'win':''}">${fmt(av)}</div><div class="vs-cat">${label}</div><div class="vs-val ${bWin?'win':''}">${fmt(bv)}</div>`;
+  });
+  document.getElementById('f-grid').innerHTML=rows;
+  const v=aw===bw?`IT'S A DRAW — THE LAWYERS WIN`:`<span>${(aw>bw?a:b).name.toUpperCase()}</span> WINS ${Math.max(aw,bw)}–${Math.min(aw,bw)}`;
+  document.getElementById('f-verdict').innerHTML=v;
+  document.getElementById('arena').classList.add('on');
+}
+document.getElementById('arena').addEventListener('click',e=>{if(e.target.id==='arena')closeArena()});
+</script>
+</body>
+</html>

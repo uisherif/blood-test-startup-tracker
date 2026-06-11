@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEMOGRAM — Blood Test Startup Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10; --panel:#10141b; --panel2:#151a23; --line:#1f2733;
+  --red:#ff2d4a; --red-dim:#8a1626; --green:#2dffa0; --amber:#ffb02d;
+  --txt:#d7dee8; --dim:#5d6b7e; --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:var(--mono);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.12) 2px 4px)}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 80px}
+
+header{border:1px solid var(--line);background:var(--panel);padding:0;margin-bottom:28px}
+.hd-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+.hd-top .id{font-size:11px;color:var(--dim);letter-spacing:.12em}
+.hd-top .live{font-size:11px;color:var(--green);display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hd-main{display:flex;align-items:stretch}
+h1{font-size:clamp(28px,5vw,52px);font-weight:800;letter-spacing:-.02em;padding:24px 20px 8px;line-height:1}
+h1 span{color:var(--red)}
+.sub{padding:0 20px 22px;color:var(--dim);font-size:12px;max-width:560px;line-height:1.7}
+.ecg-box{flex:1;min-width:240px;border-left:1px solid var(--line);position:relative;overflow:hidden;display:none}
+@media(min-width:860px){.ecg-box{display:block}}
+.ecg-box svg{position:absolute;inset:0;width:200%;height:100%;animation:scroll 6s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.ecg-box .bpm{position:absolute;top:10px;right:14px;color:var(--red);font-size:11px;letter-spacing:.1em}
+
+.vitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:36px}
+.vital{background:var(--panel);padding:18px 20px}
+.vital .k{font-size:10px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;margin-bottom:10px}
+.vital .v{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.vital .u{font-size:11px;color:var(--red);margin-top:6px}
+
+.sec-label{font-size:11px;letter-spacing:.22em;color:var(--dim);margin:0 0 14px 2px}
+.sec-label b{color:var(--red);font-weight:500}
+
+.panelcard{border:1px solid var(--line);background:var(--panel);margin-bottom:18px;transition:border-color .2s}
+.panelcard:hover{border-color:var(--red-dim)}
+.pc-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.specimen{width:44px;height:44px;border:1px solid var(--line);background:var(--panel2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;position:relative}
+.specimen img{width:30px;height:30px;object-fit:contain;filter:grayscale(1) brightness(1.6)}
+.specimen::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent,var(--red))}
+.pc-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pc-name h2{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pc-name .meta{font-size:10px;color:var(--dim);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:10px;letter-spacing:.14em;padding:5px 10px;border:1px solid}
+.status.hot{color:var(--red);border-color:var(--red-dim);animation:blink 2s infinite}
+.status.stable{color:var(--green);border-color:#1b5c42}
+.status.watch{color:var(--amber);border-color:#6e4d14}
+.pc-desc{padding:14px 20px;font-size:12px;color:#9aa7b8;line-height:1.7;border-bottom:1px solid var(--line);font-family:Inter,sans-serif}
+
+.assay{padding:8px 20px 18px}
+.assay table{width:100%;border-collapse:collapse}
+.assay th{font-size:9px;letter-spacing:.18em;color:var(--dim);text-transform:uppercase;text-align:left;padding:10px 8px 8px;border-bottom:1px solid var(--line);font-weight:500}
+.assay td{padding:9px 8px;font-size:12px;border-bottom:1px solid #141a23;vertical-align:middle}
+.assay tr:last-child td{border-bottom:none}
+.an{color:var(--dim);font-size:11px}
+.av{font-weight:700;font-size:13px}
+.range{position:relative;height:6px;background:#1a212c;min-width:120px}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent,var(--red))}
+.range .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--txt);opacity:.7}
+.flag{font-size:10px;letter-spacing:.1em}
+.flag.h{color:var(--red)} .flag.n{color:var(--green)} .flag.l{color:var(--dim)}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-size:10px;color:var(--dim);letter-spacing:.08em;border-top:1px solid var(--line)}
+.pc-foot a{color:var(--red);text-decoration:none}
+.pc-foot a:hover{text-decoration:underline}
+footer{margin-top:40px;text-align:center;color:#3a4555;font-size:10px;letter-spacing:.2em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hd-top">
+      <span class="id">SPECIMEN ID: BT-2026-0611 · DIAGNOSTICS DIVISION</span>
+      <span class="live"><span class="dot"></span>MONITORING LIVE</span>
+    </div>
+    <div class="hd-main">
+      <div>
+        <h1>HEMO<span>GRAM</span></h1>
+        <p class="sub">COMPLETE PANEL — consumer blood-testing &amp; diagnostics startups, assayed like the biomarkers they measure. Each company is read against sector reference ranges.</p>
+      </div>
+      <div class="ecg-box">
+        <span class="bpm">♥ 72 BPM</span>
+        <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+          <path d="M0,50 L40,50 60,50 70,30 80,70 90,20 100,80 110,50 150,50 190,50 200,30 210,70 220,20 230,80 240,50 280,50 320,50 330,30 340,70 350,20 360,80 370,50 410,50 450,50 460,30 470,70 480,20 490,80 500,50 540,50 580,50 600,50"
+            fill="none" stroke="#ff2d4a" stroke-width="2"/>
+          <path d="M0,50 L40,50 60,50 70,30 80,70 90,20 100,80 110,50 150,50 190,50 200,30 210,70 220,20 230,80 240,50 280,50 320,50 330,30 340,70 350,20 360,80 370,50 410,50 450,50 460,30 470,70 480,20 490,80 500,50 540,50 580,50 600,50"
+            fill="none" stroke="#ff2d4a" stroke-width="2" transform="translate(600,0)"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="vitals" id="vitals"></div>
+
+  <p class="sec-label">▸ ANALYTE RESULTS <b>// 6 SPECIMENS PROCESSED</b></p>
+  <div id="panels"></div>
+
+  <footer>END OF REPORT · VALUES OUTSIDE REFERENCE RANGE FLAGGED · NOT MEDICAL ADVICE</footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const sum=k=>DATA.reduce((a,s)=>a+(s[k]||0),0);
+const vit=[
+  ['SPECIMENS',DATA.length,'companies tracked'],
+  ['TOTAL FUNDING',F.money(sum('funding')),'capital infused'],
+  ['USERS REACHED',F.num(sum('users')),'patients sampled'],
+  ['PEAK VALUATION',F.money(Math.max(...DATA.map(s=>s.val||0))),'highest titer']
+];
+document.getElementById('vitals').innerHTML=vit.map(v=>
+  `<div class="vital"><div class="k">${v[0]}</div><div class="v">${v[1]}</div><div class="u">▲ ${v[2]}</div></div>`).join('');
+
+const MAX={val:Math.max(...DATA.map(s=>s.val||0)),funding:Math.max(...DATA.map(s=>s.funding||0)),
+           users:Math.max(...DATA.map(s=>s.users||0)),emp:Math.max(...DATA.map(s=>s.emp||0))};
+const flag=(v,max)=>v==null?['l','N/A']:(v/max>.6?['h','HIGH ▲']:(v/max>.15?['n','NORMAL']:['l','LOW ▼']));
+const row=(name,val,fmt,max)=>{
+  const[f,t]=flag(val,max);const pct=val?Math.max(3,val/max*100):0;
+  return `<tr><td class="an">${name}</td><td class="av">${fmt(val)}</td>
+    <td><div class="range"><div class="fill" style="width:${pct}%"></div><div class="tick" style="left:60%"></div></div></td>
+    <td><span class="flag ${f}">${t}</span></td></tr>`;
+};
+const status=s=>{
+  if((s.val||0)>=2e9)return['hot','◉ HOT SPECIMEN'];
+  if(s.val==null)return['watch','◌ INSUFFICIENT SAMPLE'];
+  return['stable','● STABLE'];
+};
+document.getElementById('panels').innerHTML=DATA.map(s=>{
+  const[cls,txt]=status(s);
+  return `<div class="panelcard" style="--accent:${s.color||'#ff2d4a'}">
+    <div class="pc-head">
+      <div class="specimen">${s.logo?`<img src="${s.logo}" onerror="this.replaceWith('${s.name[0]}')">`:s.name[0]}</div>
+      <div class="pc-name"><h2>${s.name}</h2>
+        <span class="meta">EST. ${s.founded} · ${s.hq||'LOCATION UNKNOWN'} · ${s.round.type?`LAST DOSE: ${s.round.type.toUpperCase()} ${F.money(s.round.amount)}`:'NO FUNDING EVENTS'}</span></div>
+      <span class="status ${cls}">${txt}</span>
+    </div>
+    <div class="pc-desc">${s.desc}</div>
+    <div class="assay"><table>
+      <tr><th>Analyte</th><th>Result</th><th>Reference Range</th><th>Flag</th></tr>
+      ${row('VALUATION',s.val,F.money,MAX.val)}
+      ${row('TOTAL FUNDING',s.funding,F.money,MAX.funding)}
+      ${row('USER COUNT',s.users,F.num,MAX.users)}
+      ${row('HEADCOUNT',s.emp,F.num,MAX.emp)}
+    </table></div>
+    <div class="pc-foot"><span>COLLECTED ${s.updated}</span><a href="${s.web}" target="_blank" rel="noopener">FULL CHART → ${s.web.replace('https://','')}</a></div>
+  </div>`;
+}).join('');
+</script>
+</body>
+</html>
